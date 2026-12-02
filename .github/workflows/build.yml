@@ -29,10 +29,11 @@ jobs:
           curl -L --retry 3 -o /tmp/upstream.apk "$URL"
           ls -lh /tmp/upstream.apk
           mkdir -p /tmp/up
-          unzip -o /tmp/upstream.apk 'assets/engine*' 'lib/arm64-v8a/libdsh*' -d /tmp/up
+          unzip -o /tmp/upstream.apk 'assets/engine*' 'lib/arm64-v8a/*.so' -d /tmp/up
           mkdir -p app/src/main/assets app/src/main/jniLibs/arm64-v8a
           cp /tmp/up/assets/engine* app/src/main/assets/
-          cp /tmp/up/lib/arm64-v8a/libdsh* app/src/main/jniLibs/arm64-v8a/
+          cp -n /tmp/up/lib/arm64-v8a/*.so app/src/main/jniLibs/arm64-v8a/ 2>/dev/null || true
+          cp -f /tmp/up/lib/arm64-v8a/libdsh* /tmp/up/lib/arm64-v8a/libnode.so /tmp/up/lib/arm64-v8a/librg.so /tmp/up/lib/arm64-v8a/libc++_shared.so app/src/main/jniLibs/arm64-v8a/
           ls -lh app/src/main/assets/ app/src/main/jniLibs/arm64-v8a/
 
       - name: Grant execute permission to gradlew
