@@ -1102,4 +1102,5 @@
     <string name="ds_prices">Цены моделей</string>
     <string name="ds_prices_unset">Не заданы</string>
     <string name="ds_prices_desc">Для оценки стоимости разговора (Расход): перенесите их со страницы официальных цен. Запросы не меняются.</string>
+    <string name="speak_reply">Озвучить ответ</string>
 </resources>

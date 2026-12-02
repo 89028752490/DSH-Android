@@ -374,6 +374,8 @@ private fun TailActions(turn: Turn, actions: TurnActions?) {
     val context = LocalContext.current
     Row(Modifier.padding(top = 10.dp).offset(x = (-6).dp), verticalAlignment = Alignment.CenterVertically) {
         IconBtn(R.drawable.dsw_copy_outline, { copyText(context, turn.reply?.text ?: "") }, iconSize = 17.dp, tint = c.labelTertiary, contentDescription = stringResource(R.string.copy_reply))
+        val speaker = rememberSpeaker()
+        IconBtn(R.drawable.dsw_volume_outline, { speaker.speak(turn.reply?.text ?: "") }, iconSize = 17.dp, tint = c.labelTertiary, contentDescription = stringResource(R.string.speak_reply))
         // #2: a new reply to the same message, or a new conversation from here (both keep this one).
         turn.user?.let { u -> actions?.let { a ->
             IconBtn(R.drawable.dsw_refresh_outline, { a.retry(u) }, iconSize = 17.dp, tint = c.labelTertiary, contentDescription = stringResource(R.string.msg_retry))
