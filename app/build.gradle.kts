@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.github.jackwener.dsh.voice"
+        applicationId = "io.github.jackwener.dsh"
         minSdk = 29
         targetSdk = 36
         versionCode = 29
