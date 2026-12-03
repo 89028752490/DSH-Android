@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v4
+
       - name: Скачать модель
         run: |
           URL="https://alphacephei.com/vosk/models/vosk-model-ru-0.42.zip"
@@ -24,8 +26,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create model-ru-0.42 model.zip sha256.txt \
+          gh release create model-ru-0.42 -R "$GITHUB_REPOSITORY" model.zip sha256.txt \
             --title "Vosk RU 0.42 (модель)" \
             --notes "Автоматическая загрузка большой модели для распознавания речи" \
-            || gh release upload model-ru-0.42 model.zip sha256.txt --clobber
-          gh release view model-ru-0.42
+            || gh release upload model-ru-0.42 -R "$GITHUB_REPOSITORY" model.zip sha256.txt --clobber
+          gh release view model-ru-0.42 -R "$GITHUB_REPOSITORY"
