@@ -181,7 +181,8 @@ class FloatingBallService : Service() {
     private fun render() {
         if (destroyed) return
         val shooting = shotHides > 0
-        view?.visibility = when { inFront -> View.GONE; shooting -> View.INVISIBLE; else -> View.VISIBLE }
+        // Правка: шар виден и внутри DSH (скрывается только во время снимка экрана)
+        view?.visibility = if (shooting) View.INVISIBLE else View.VISIBLE
         capsule?.visibility = if (statusOn && !inFront && !shooting && !dragging && capsuleSession != null) View.VISIBLE else View.GONE
         val showBorder = statusOn && controlling && !shooting && (border != null || addBorder())
         border?.visibility = if (showBorder) View.VISIBLE else View.GONE
