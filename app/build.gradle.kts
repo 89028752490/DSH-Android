@@ -15,6 +15,15 @@ fun shizukuPin(name: String): String =
 
 android {
     namespace = "io.github.jackwener.dsh"
+
+    signingConfigs {
+        create("dshVoice") {
+            storeFile = file("dsh-voice.jks")
+            storePassword = "dshvoice"
+            keyAlias = "dsh"
+            keyPassword = "dshvoice"
+        }
+    }
     compileSdk {
         version = release(37) { minorApiLevel = 2 }
     }
@@ -49,12 +58,15 @@ android {
         }
     }
     buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("dshVoice")
+        }
         release {
+            signingConfig = signingConfigs.getByName("dshVoice")
             // R8 stays off until a minified build has been verified on a device.
             isMinifyEnabled = false
             isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
     testOptions {
