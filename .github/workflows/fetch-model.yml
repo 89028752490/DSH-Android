@@ -1,0 +1,31 @@
+name: Fetch Vosk big model
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Скачать модель
+        run: |
+          URL="https://alphacephei.com/vosk/models/vosk-model-ru-0.42.zip"
+          curl -L --retry 5 --retry-delay 15 --retry-all-errors -o model.zip "$URL"
+          ls -lh model.zip
+          test "$(stat -c %s model.zip)" -gt 1900000000
+          sha256sum model.zip > sha256.txt
+          cat sha256.txt
+
+      - name: Опубликовать в Releases
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create model-ru-0.42 model.zip sha256.txt \
+            --title "Vosk RU 0.42 (модель)" \
+            --notes "Автоматическая загрузка большой модели для распознавания речи" \
+            || gh release upload model-ru-0.42 model.zip sha256.txt --clobber
+          gh release view model-ru-0.42
